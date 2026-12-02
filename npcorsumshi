@@ -1,0 +1,30 @@
+local Workspace = game:GetService("Workspace")
+
+local HITBOX_SIZE = Vector3.new(10000, 10000, 10000)
+
+local function enlargeNPC(model)
+    if not model:IsA("Model") then return end
+    if game:GetService("Players"):GetPlayerFromCharacter(model) then return end
+
+    local humanoid = model:FindFirstChildOfClass("Humanoid")
+    local root = model:FindFirstChild("HumanoidRootPart")
+
+    if humanoid and root and root:IsA("BasePart") then
+        root.Size = HITBOX_SIZE
+        root.Transparency = 0.7
+        root.CanCollide = false
+    end
+end
+
+for _, obj in ipairs(Workspace:GetDescendants()) do
+    if obj:IsA("Model") then
+        enlargeNPC(obj)
+    end
+end
+
+Workspace.DescendantAdded:Connect(function(obj)
+    if obj:IsA("Model") then
+        task.wait(0.2)
+        enlargeNPC(obj)
+    end
+end)
